@@ -1,0 +1,22 @@
+# node
+node_modules/
+
+# env files
+.env
+.env.*
+
+# logs
+*.log
+
+# mac/windows
+.DS_Store
+Thumbs.db
+
+# build
+dist/
+build/
+.next/
+
+# editor
+.vscode/
+.idea/
