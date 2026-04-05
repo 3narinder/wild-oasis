@@ -1,22 +1,35 @@
 import { ReactNode } from "react";
-import "./globals.css";
-import Navigate from "./components/Navigate";
+import { Josefin_Sans } from "next/font/google";
+
+import "./_styles/globals.css";
+import Header from "./_components/Header";
+
+const josefin = Josefin_Sans({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata = {
-  title: "the wild oasis",
+  title: {
+    template: "%s / The Wild Oasis",
+    default: "The Wild Oasis",
+  },
+
+  description:
+    "Luxuries cabin hotel, located in the heart of the Mountain, surrounded by Beautiful mountains and dark forests ",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex flex-col min-h-screen">
-        <Navigate />
-        <main className="flex-1 mt-12 flex flex-col items-center justify-center">
-          {children}
-        </main>
-        <footer className="text-sm text-center py-4">
-          Copyright by The Wild Oasis
-        </footer>
+      <body
+        className={`${josefin.className} bg-primary-950 text-gray-100 min-h-screen flex flex-col`}
+      >
+        <Header />
+
+        <div className="flex-1 px-8 py-12 grid">
+          <main className="max-w-7xl mx-auto w-full">{children}</main>
+        </div>
       </body>
     </html>
   );
