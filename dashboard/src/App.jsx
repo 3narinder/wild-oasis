@@ -37,13 +37,7 @@ const App = () => {
 
         <BrowserRouter>
           <Routes>
-            <Route
-              element={
-                <ProtectedRoute>
-                  <AppLayout />
-                </ProtectedRoute>
-              }
-            >
+            <Route element={<AppLayout />}>
               <Route index element={<Navigate replace to="dashboard" />} />
 
               <Route path="dashboard" element={<Dashboard />} />

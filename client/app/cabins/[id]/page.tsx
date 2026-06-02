@@ -1,7 +1,7 @@
 import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
-import { getCabin } from "@/app/_lib/data-service";
 import { notFound } from "next/navigation";
+import { getCabin, getCabins } from "@/app/_lib/data-service";
 
 type PageProps = {
   params: {
@@ -14,6 +14,13 @@ export const generateMetadata = async ({ params }: PageProps) => {
   const cabin = await getCabin(id);
 
   return { title: `Cabin ${cabin?.name}` };
+};
+
+export const generateStaticParams = async () => {
+  const cabins = await getCabins();
+  const ids = cabins?.map((cabin) => ({ id: String(cabin?.id) }));
+
+  return ids;
 };
 
 export default async function Page({ params }: PageProps) {

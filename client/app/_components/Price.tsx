@@ -1,23 +1,32 @@
-import { getCabinPrice } from '@/app/_lib/data-service';
+import { getCabinPrice } from "@/app/_lib/data-service";
 
-async function Price({ cabinId }) {
-  const { regularPrice, discount } = await getCabinPrice(cabinId);
+type PriceProps = {
+  cabinId: number | string;
+};
+
+type CabinPrice = {
+  regularPrice: number;
+  discount: number;
+};
+
+async function Price({ cabinId }: PriceProps) {
+  const { regularPrice, discount }: CabinPrice = await getCabinPrice(cabinId);
 
   return (
-    <p className='mt-12 text-3xl flex gap-3 items-baseline'>
+    <p className="mt-12 text-3xl flex gap-3 items-baseline">
       {discount > 0 ? (
         <>
-          <span className='text-3xl font-[350]'>
+          <span className="text-3xl font-[350]">
             ${regularPrice - discount}
           </span>
-          <span className='line-through font-semibold text-primary-600'>
+          <span className="line-through font-semibold text-primary-600">
             ${regularPrice}
           </span>
         </>
       ) : (
-        <span className='text-3xl font-[350]'>${regularPrice}</span>
+        <span className="text-3xl font-[350]">${regularPrice}</span>
       )}
-      <span className='text-primary-200'>/ night</span>
+      <span className="text-primary-200">/ night</span>
     </p>
   );
 }
