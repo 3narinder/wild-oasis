@@ -1,19 +1,6 @@
 import { useState } from "react";
-import { isWithinInterval } from "date-fns";
 import { DayPicker, DateRange } from "react-day-picker";
 import "react-day-picker/dist/style.css";
-
-// Helper function with proper typing
-function isAlreadyBooked(
-  range: DateRange | undefined,
-  datesArr: Date[],
-): boolean {
-  if (!range?.from || !range?.to) return false;
-
-  return datesArr.some((date) =>
-    isWithinInterval(date, { start: range.from!, end: range.to! }),
-  );
-}
 
 function DateSelector() {
   // STATE (fix)

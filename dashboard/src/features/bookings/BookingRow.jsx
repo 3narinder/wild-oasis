@@ -47,20 +47,17 @@ const Amount = styled.div`
   font-weight: 500;
 `;
 
-function BookingRow({
-  booking: {
+function BookingRow({ booking }) {
+  const {
     id: bookingId,
-    created_at,
     startDate,
     endDate,
     numNights,
-    numGuests,
     totalPrice,
     status,
     guestId: { name: guestName, email },
     cabinId: { name: cabinName },
-  },
-}) {
+  } = booking;
   const navigate = useNavigate();
 
   const { checkOut, isCheckingOut } = useCheckout();
@@ -72,7 +69,7 @@ function BookingRow({
     "checked-out": "silver",
   };
 
-  if (isCheckingOut) <Spinner />;
+  if (isCheckingOut) return <Spinner />;
 
   return (
     <Table.Row>
@@ -136,6 +133,7 @@ function BookingRow({
           <ConfirmDelete
             resourceName="booking"
             onConfirm={() => deleteBooking(bookingId)}
+            disabled={isDeleting}
           />
         </Modal.Window>
       </Modal>

@@ -1,34 +1,53 @@
 import { eachDayOfInterval } from "date-fns";
 import { Cabin } from "./types";
 
-const URL = " http://localhost:5000/api";
+const URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
 //? ********** GET************
 
 export const getCabins = async function () {
-  const res = await fetch(`${URL}/cabins`);
-  const cabins: Cabin[] = await res.json();
-  return cabins;
+  try {
+    const res = await fetch(`${URL}/cabins`, { cache: "no-store" });
+    if (!res.ok) return [];
+
+    const cabins: Cabin[] = await res.json();
+    return cabins;
+  } catch {
+    return [];
+  }
 };
 
 export async function getCabin(id: string) {
-  const res = await fetch(`${URL}/cabins/${id}`);
+  try {
+    const res = await fetch(`${URL}/cabins/${id}`, { cache: "no-store" });
 
-  if (!res.ok) {
-    return null; // 👈 key fix
+    if (!res.ok) {
+      return null;
+    }
+
+    const cabin: Cabin = await res.json();
+    return cabin;
+  } catch {
+    return null;
   }
-  const cabin: Cabin = await res.json();
-  return cabin;
 }
 
-export async function getCabinPrice(id) {}
+export async function getCabinPrice(_id) {
+  void _id;
+}
 
 // Guests are uniquely identified by their email address
-export async function getGuest(email) {}
+export async function getGuest(_email) {
+  void _email;
+}
 
-export async function getBooking(id) {}
+export async function getBooking(_id) {
+  void _id;
+}
 
-export async function getBookings(guestId) {}
+export async function getBookings(_guestId) {
+  void _guestId;
+}
 
 export async function getBookedDatesByCabinId(cabinId) {
   let today = new Date();
@@ -69,28 +88,43 @@ export async function getSettings() {
 
 export async function getCountries() {
   try {
-    const res = await fetch(
-      "https://restcountries.com/v2/all?fields=name,flag",
-    );
+    const res = await fetch("https://restcountries.com/v2/all?fields=name,flag", {
+      cache: "no-store",
+    });
+
+    if (!res.ok) return [];
+
     const countries = await res.json();
-    return countries;
+    return Array.isArray(countries) ? countries : [];
   } catch {
-    throw new Error("Could not fetch countries");
+    return [];
   }
 }
 
 //? ************ CREATE ************
 
-export async function createGuest(newGuest) {}
+export async function createGuest(_newGuest) {
+  void _newGuest;
+}
 
-export async function createBooking(newBooking) {}
+export async function createBooking(_newBooking) {
+  void _newBooking;
+}
 
 //? ************ UPDATE ************
 
 // The updatedFields is an object which should ONLY contain the updated data
-export async function updateGuest(id, updatedFields) {}
+export async function updateGuest(_id, _updatedFields) {
+  void _id;
+  void _updatedFields;
+}
 
-export async function updateBooking(id, updatedFields) {}
+export async function updateBooking(_id, _updatedFields) {
+  void _id;
+  void _updatedFields;
+}
 
 //? ************ DELETE ************
-export async function deleteBooking(id) {}
+export async function deleteBooking(_id) {
+  void _id;
+}

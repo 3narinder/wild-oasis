@@ -10,7 +10,7 @@ import ButtonText from "../../ui/ButtonText";
 import { useMoveBack } from "../../hooks/useMoveBack";
 import { useSingleBooking } from "../bookings/useSingleBooking";
 import Spinner from "../../ui/Spinner";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Checkbox from "../../ui/Checkbox";
 import { formatCurrency } from "../../utils/helpers";
 import { useCheckIn } from "./useCheckIn";
@@ -25,12 +25,10 @@ const Box = styled.div`
 `;
 
 function CheckInBooking() {
-  const [confirmPaid, setConfirmPaid] = useState(false);
-  const [addBreakfast, setAddBreakfast] = useState(false);
   const { booking, isLoading } = useSingleBooking();
   const { settings, isLoading: isLoadingSettings } = useSettings();
-
-  useEffect(() => setConfirmPaid(booking?.isPaid ?? false), [booking]);
+  const [confirmPaid, setConfirmPaid] = useState(booking?.isPaid ?? false);
+  const [addBreakfast, setAddBreakfast] = useState(false);
 
   const moveBack = useMoveBack();
 
@@ -42,7 +40,6 @@ function CheckInBooking() {
     id: bookingId,
     guestId,
     totalPrice,
-    numGuests,
     hadBreakfast,
     numNights,
   } = booking;

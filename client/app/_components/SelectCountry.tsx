@@ -4,8 +4,9 @@ import { getCountries } from "@/app/_lib/data-service";
 
 async function SelectCountry({ defaultCountry, name, id, className }) {
   const countries = await getCountries();
+  const safeCountries = Array.isArray(countries) ? countries : [];
   const flag =
-    countries.find((country) => country.name === defaultCountry)?.flag ?? "";
+    safeCountries.find((country) => country.name === defaultCountry)?.flag ?? "";
 
   return (
     <select
@@ -16,7 +17,7 @@ async function SelectCountry({ defaultCountry, name, id, className }) {
       className={className}
     >
       <option value="">Select country...</option>
-      {countries.map((c) => (
+      {safeCountries.map((c) => (
         <option key={c.name} value={`${c.name}%${c.flag}`}>
           {c.name}
         </option>
