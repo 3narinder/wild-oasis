@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useCurrentUser } from "./useCurrentUser";
 import { useUpdateUser } from "./useUpdateUser";
 
@@ -13,16 +13,9 @@ function UpdateUserDataForm() {
   const { user } = useCurrentUser();
   const { updateUserMutate, isUpdating } = useUpdateUser();
 
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
+  const [fullName, setFullName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
   const [avatar, setAvatar] = useState(null);
-
-  useEffect(() => {
-    if (user) {
-      setFullName(user.name || "");
-      setEmail(user.email || "");
-    }
-  }, [user]);
 
   if (!user) return <Spinner />;
 

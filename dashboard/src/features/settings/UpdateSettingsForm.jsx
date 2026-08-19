@@ -5,10 +5,9 @@ import FormRow from "../../ui/FormRow";
 import Input from "../../ui/Input";
 import Spinner from "../../ui/Spinner";
 import { useUpdateSettings } from "./useUpdateSettings";
-import { useForm } from "react-hook-form";
 
 function UpdateSettingsForm() {
-  const { isLoading, error, settings } = useSettings();
+  const { isLoading, settings } = useSettings();
 
   const {
     minBookingLength,

@@ -1,5 +1,4 @@
 import SelectCountry from "@/app/_components/SelectCountry";
-import Image from "next/image";
 
 export const metadata = {
   title: "Update Profile",
